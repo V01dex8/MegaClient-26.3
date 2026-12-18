@@ -1,7 +1,7 @@
 package com.megaclient.mixin;
 
 import com.megaclient.ModSettingsScreen;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -36,11 +36,11 @@ public abstract class TitleScreenMixin extends Screen {
         ci.cancel();
     }
 
-    @Inject(method = "render", at = @At("HEAD"), cancellable = true)
-    private void customRender(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
+    @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
+    private void customRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         graphics.fillGradient(0, 0, this.width, this.height, 0xFF141124, 0xFF090710);
-        graphics.drawCenteredString(this.font, "§l§dMEGA CLIENT §f26.3", this.width / 2, this.height / 2 - 70, 0xFFFFFF);
-        super.render(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(this.font, "§l§dMEGA CLIENT §f26.3", this.width / 2, this.height / 2 - 70, 0xFFFFFFFF);
+        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         ci.cancel();
     }
 }
