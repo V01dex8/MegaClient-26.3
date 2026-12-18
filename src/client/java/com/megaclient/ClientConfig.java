@@ -1,0 +1,62 @@
+package com.megaclient;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+
+public class ClientConfig {
+    private static final File FILE = new File(FabricLoader.getInstance().getConfigDir().toFile(), "megaclient.json");
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+
+    public static boolean showTargetHp = true;
+    public static boolean enableTrail = true;
+    public static int colorIndex = 0;
+
+    public static final int[] COLORS = {0x9D00FF, 0x00E5FF, 0xFF1744, 0x00E676, 0xFFD600, 0xFFFFFF};
+    public static final String[] COLOR_NAMES = {"Фиолетовый", "Голубой", "Красный", "Зелёный", "Золотой", "Белый"};
+
+    public static int getTrailColor() {
+        return COLORS[colorIndex % COLORS.length];
+    }
+
+    public static String getColorName() {
+        return COLOR_NAMES[colorIndex % COLOR_NAMES.length];
+    }
+
+    public static void nextColor() {
+        colorIndex = (colorIndex + 1) % COLORS.length;
+        save();
+    }
+
+    public static void save() {
+        try (FileWriter writer = new FileWriter(FILE)) {
+            Data data = new Data();
+            data.showTargetHp = showTargetHp;
+            data.enableTrail = enableTrail;
+            data.colorIndex = colorIndex;
+            GSON.toJson(data, writer);
+        } catch (Exception ignored) {}
+    }
+
+    public static void load() {
+        if (!FILE.exists()) return;
+        try (FileReader reader = new FileReader(FILE)) {
+            Data data = GSON.fromJson(reader, Data.class);
+            if (data != null) {
+                showTargetHp = data.showTargetHp;
+                enableTrail = data.enableTrail;
+                colorIndex = data.colorIndex;
+            }
+        } catch (Exception ignored) {}
+    }
+
+    private static class Data {
+        boolean showTargetHp = true;
+        boolean enableTrail = true;
+        int colorIndex = 0;
+    }
+}

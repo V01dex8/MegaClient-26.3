@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "megaclient",
+  "version": "${version}",
+  "name": "MegaClient",
+  "description": "Custom main menu, target HP and player trail",
+  "authors": ["You"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.megaclient.MegaClientMod"
+    ]
+  },
+  "mixins": [
+    "megaclient.client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
