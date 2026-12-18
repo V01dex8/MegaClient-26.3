@@ -85,6 +85,15 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
+        this.addRenderableWidget(new NeonButton(rightX, startY + 84, colW, 22,
+            Component.literal("☀ Fullbright: " + (ClientConfig.fullbright ? "§aВКЛ" : "§cВЫКЛ")),
+            btn -> {
+                ClientConfig.fullbright = !ClientConfig.fullbright;
+                ClientConfig.save();
+                btn.setMessage(Component.literal("☀ Fullbright: " + (ClientConfig.fullbright ? "§aВКЛ" : "§cВЫКЛ")));
+            }
+        ));
+
         this.addRenderableWidget(new NeonButton(this.width / 2 - 100, startY + 122, 200, 24,
             Component.literal("✔ Сохранить и выйти"),
             btn -> ScreenHelper.open(this.minecraft, this.parent)

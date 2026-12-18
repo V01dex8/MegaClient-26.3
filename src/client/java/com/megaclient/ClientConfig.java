@@ -20,6 +20,7 @@ public class ClientConfig {
     public static boolean armorHud = true;
     public static boolean coordsHud = true;
     public static boolean oreCords = true;
+    public static boolean fullbright = true;
     public static int colorIndex = 0;
 
     public static final int[] COLORS = {0x9D00FF, 0x00E5FF, 0xFF1744, 0x00E676, 0xFFD600, 0xFFFFFF, -1};
@@ -66,6 +67,7 @@ public class ClientConfig {
             data.armorHud = armorHud;
             data.coordsHud = coordsHud;
             data.oreCords = oreCords;
+            data.fullbright = fullbright;
             data.colorIndex = colorIndex;
             GSON.toJson(data, writer);
         } catch (Exception ignored) {}
@@ -82,6 +84,7 @@ public class ClientConfig {
                 armorHud = data.armorHud;
                 coordsHud = data.coordsHud;
                 oreCords = data.oreCords;
+                fullbright = data.fullbright;
                 colorIndex = data.colorIndex;
             }
         } catch (Exception ignored) {}
@@ -94,6 +97,7 @@ public class ClientConfig {
         boolean armorHud = true;
         boolean coordsHud = true;
         boolean oreCords = true;
+        boolean fullbright = true;
         int colorIndex = 0;
     }
 }

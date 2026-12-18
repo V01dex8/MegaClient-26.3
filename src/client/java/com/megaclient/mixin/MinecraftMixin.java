@@ -5,6 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +23,7 @@ public class MinecraftMixin {
 
     @Unique private Vec3 lastTrailPos = null;
     @Unique private boolean settingsApplied = false;
+    @Unique private boolean appliedNightVision = false;
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void onClientTick(CallbackInfo ci) {
@@ -29,6 +32,19 @@ public class MinecraftMixin {
         if (!this.settingsApplied && mc.options != null) {
             ClientConfig.applyFpsSettings();
             this.settingsApplied = true;
+        }
+
+        if (this.player != null) {
+            if (ClientConfig.fullbright) {
+                MobEffectInstance current = this.player.getEffect(MobEffects.NIGHT_VISION);
+                if (current == null || current.getDuration() < 260) {
+                    this.player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
+                    this.appliedNightVision = true;
+                }
+            } else if (this.appliedNightVision) {
+                this.player.removeEffect(MobEffects.NIGHT_VISION);
+                this.appliedNightVision = false;
+            }
         }
 
         if (!ClientConfig.enableTrail || this.player == null || this.level == null) {
