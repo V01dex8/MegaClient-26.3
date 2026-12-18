@@ -15,9 +15,9 @@ public class ModSettingsScreen extends Screen {
     @Override
     protected void init() {
         int centerX = this.width / 2 - 105;
-        int startY = this.height / 4 + 10;
+        int startY = this.height / 4 - 5;
 
-        this.addRenderableWidget(new NeonButton(centerX, startY, 210, 22,
+        this.addRenderableWidget(new NeonButton(centerX, startY, 210, 20,
             Component.literal("⚡ FPS Boost + Счётчик: " + (ClientConfig.fpsBoost ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.fpsBoost = !ClientConfig.fpsBoost;
@@ -27,7 +27,16 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 28, 210, 22,
+        this.addRenderableWidget(new NeonButton(centerX, startY + 25, 210, 20,
+            Component.literal("🛡 Прочность брони и рук: " + (ClientConfig.armorHud ? "§aВКЛ" : "§cВЫКЛ")),
+            btn -> {
+                ClientConfig.armorHud = !ClientConfig.armorHud;
+                ClientConfig.save();
+                btn.setMessage(Component.literal("🛡 Прочность брони и рук: " + (ClientConfig.armorHud ? "§aВКЛ" : "§cВЫКЛ")));
+            }
+        ));
+
+        this.addRenderableWidget(new NeonButton(centerX, startY + 50, 210, 20,
             Component.literal("❤ ХП при наведении: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.showTargetHp = !ClientConfig.showTargetHp;
@@ -36,7 +45,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 56, 210, 22,
+        this.addRenderableWidget(new NeonButton(centerX, startY + 75, 210, 20,
             Component.literal("✦ Трейл за игроком: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.enableTrail = !ClientConfig.enableTrail;
@@ -45,7 +54,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 84, 210, 22,
+        this.addRenderableWidget(new NeonButton(centerX, startY + 100, 210, 20,
             Component.literal("🎨 Цвет трейла: §d" + ClientConfig.getColorName()),
             btn -> {
                 ClientConfig.nextColor();
@@ -53,7 +62,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 120, 210, 22,
+        this.addRenderableWidget(new NeonButton(centerX, startY + 132, 210, 22,
             Component.literal("✔ Готово"),
             btn -> ScreenHelper.open(this.minecraft, this.parent)
         ));
@@ -67,6 +76,6 @@ public class ModSettingsScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        graphics.centeredText(this.font, "§l§dНАСТРОЙКИ §bMEGACLIENT", this.width / 2, 28, 0xFFFFFFFF);
+        graphics.centeredText(this.font, "§l§dНАСТРОЙКИ §bMEGACLIENT", this.width / 2, 24, 0xFFFFFFFF);
     }
 }

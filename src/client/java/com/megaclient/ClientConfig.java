@@ -17,6 +17,7 @@ public class ClientConfig {
     public static boolean showTargetHp = true;
     public static boolean enableTrail = true;
     public static boolean fpsBoost = true;
+    public static boolean armorHud = true;
     public static int colorIndex = 0;
 
     public static final int[] COLORS = {0x9D00FF, 0x00E5FF, 0xFF1744, 0x00E676, 0xFFD600, 0xFFFFFF, -1};
@@ -60,6 +61,7 @@ public class ClientConfig {
             data.showTargetHp = showTargetHp;
             data.enableTrail = enableTrail;
             data.fpsBoost = fpsBoost;
+            data.armorHud = armorHud;
             data.colorIndex = colorIndex;
             GSON.toJson(data, writer);
         } catch (Exception ignored) {}
@@ -73,6 +75,7 @@ public class ClientConfig {
                 showTargetHp = data.showTargetHp;
                 enableTrail = data.enableTrail;
                 fpsBoost = data.fpsBoost;
+                armorHud = data.armorHud;
                 colorIndex = data.colorIndex;
             }
         } catch (Exception ignored) {}
@@ -82,6 +85,7 @@ public class ClientConfig {
         boolean showTargetHp = true;
         boolean enableTrail = true;
         boolean fpsBoost = true;
+        boolean armorHud = true;
         int colorIndex = 0;
     }
 }
