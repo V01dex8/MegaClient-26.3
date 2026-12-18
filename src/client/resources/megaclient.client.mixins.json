@@ -6,8 +6,7 @@
     "TitleScreenMixin",
     "OptionsScreenMixin",
     "GuiMixin",
-    "MinecraftMixin",
-    "LevelRendererMixin"
+    "MinecraftMixin"
   ],
   "injectors": {
     "defaultRequire": 1
