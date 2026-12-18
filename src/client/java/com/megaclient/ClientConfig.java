@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -16,11 +17,16 @@ public class ClientConfig {
     public static boolean enableTrail = true;
     public static int colorIndex = 0;
 
-    public static final int[] COLORS = {0x9D00FF, 0x00E5FF, 0xFF1744, 0x00E676, 0xFFD600, 0xFFFFFF};
-    public static final String[] COLOR_NAMES = {"Фиолетовый", "Голубой", "Красный", "Зелёный", "Золотой", "Белый"};
+    public static final int[] COLORS = {0x9D00FF, 0x00E5FF, 0xFF1744, 0x00E676, 0xFFD600, 0xFFFFFF, -1};
+    public static final String[] COLOR_NAMES = {"Фиолетовый", "Голубой", "Красный", "Зелёный", "Золотой", "Белый", "Радуга (RGB)"};
 
     public static int getTrailColor() {
-        return COLORS[colorIndex % COLORS.length];
+        int val = COLORS[colorIndex % COLORS.length];
+        if (val == -1) {
+            float hue = (System.currentTimeMillis() % 2500L) / 2500.0f;
+            return Color.HSBtoRGB(hue, 0.95f, 1.0f) & 0xFFFFFF;
+        }
+        return val;
     }
 
     public static String getColorName() {
