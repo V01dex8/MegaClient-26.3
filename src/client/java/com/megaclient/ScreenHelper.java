@@ -13,7 +13,10 @@ public class ScreenHelper {
                 for (Method m : Minecraft.class.getDeclaredMethods()) {
                     if (m.getParameterCount() == 1 && m.getParameterTypes()[0] == Screen.class && m.getReturnType() == void.class) {
                         String name = m.getName().toLowerCase();
-                        if (name.contains("set") || name.contains("screen")) {
+                        if (name.contains("friend") || name.contains("social") || name.contains("overlay")) {
+                            continue;
+                        }
+                        if (name.equals("setscreen") || name.equals("setscreenandshow") || name.equals("openscreen") || name.startsWith("set")) {
                             m.setAccessible(true);
                             setScreenMethod = m;
                             break;
