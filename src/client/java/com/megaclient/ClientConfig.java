@@ -21,6 +21,9 @@ public class ClientConfig {
     public static boolean coordsHud = true;
     public static boolean oreCords = true;
     public static boolean fullbright = true;
+    public static boolean enableHalo = true;
+    public static boolean hitParticles = true;
+    public static boolean keystrokes = true;
     public static int colorIndex = 0;
 
     public static final int[] COLORS = {0x9D00FF, 0x00E5FF, 0xFF1744, 0x00E676, 0xFFD600, 0xFFFFFF, -1};
@@ -68,6 +71,9 @@ public class ClientConfig {
             data.coordsHud = coordsHud;
             data.oreCords = oreCords;
             data.fullbright = fullbright;
+            data.enableHalo = enableHalo;
+            data.hitParticles = hitParticles;
+            data.keystrokes = keystrokes;
             data.colorIndex = colorIndex;
             GSON.toJson(data, writer);
         } catch (Exception ignored) {}
@@ -85,6 +91,9 @@ public class ClientConfig {
                 coordsHud = data.coordsHud;
                 oreCords = data.oreCords;
                 fullbright = data.fullbright;
+                enableHalo = data.enableHalo;
+                hitParticles = data.hitParticles;
+                keystrokes = data.keystrokes;
                 colorIndex = data.colorIndex;
             }
         } catch (Exception ignored) {}
@@ -98,6 +107,9 @@ public class ClientConfig {
         boolean coordsHud = true;
         boolean oreCords = true;
         boolean fullbright = true;
+        boolean enableHalo = true;
+        boolean hitParticles = true;
+        boolean keystrokes = true;
         int colorIndex = 0;
     }
 }

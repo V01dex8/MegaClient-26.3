@@ -4,6 +4,7 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -31,7 +32,6 @@ public class MegaClientMod implements ClientModInitializer {
             }
             return new ItemStack[]{new ItemStack(Items.QUARTZ), new ItemStack(Items.GOLD_NUGGET)};
         }
-        // Overworld
         if (y <= -54) {
             return new ItemStack[]{new ItemStack(Items.DIAMOND), new ItemStack(Items.REDSTONE)};
         }
@@ -45,6 +45,20 @@ public class MegaClientMod implements ClientModInitializer {
             return new ItemStack[]{new ItemStack(Items.COPPER_INGOT), new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COAL)};
         }
         return new ItemStack[]{new ItemStack(Items.COAL), new ItemStack(Items.IRON_INGOT), new ItemStack(Items.EMERALD)};
+    }
+
+    private static void drawKeyBox(GuiGraphicsExtractor graphics, Minecraft mc, int x, int y, int w, int h, String label, boolean pressed) {
+        int bgColor = pressed ? 0xCC7B1FA2 : 0x900E0B1A;
+        int borderColor = pressed ? 0xFF00E5FF : 0x889D00FF;
+        int textColor = pressed ? 0xFFFFFFFF : 0xFFD0C4FF;
+
+        graphics.fill(x, y, x + w, y + h, bgColor);
+        graphics.fill(x, y, x + w, y + 1, borderColor);
+        graphics.fill(x, y + h - 1, x + w, y + h, borderColor);
+        graphics.fill(x, y, x + 1, y + h, borderColor);
+        graphics.fill(x + w - 1, y, x + w, y + h, borderColor);
+
+        graphics.centeredText(mc.font, label, x + w / 2, y + (h - 8) / 2, textColor);
     }
 
     @Override
@@ -156,7 +170,35 @@ public class MegaClientMod implements ClientModInitializer {
                     }
                 }
 
-                // 4. ХП цели под прицелом
+                // 4. Виджет Keystrokes в правом верхнем углу (без CPS)
+                if (ClientConfig.keystrokes && mc.options != null) {
+                    int screenW = mc.getWindow().getGuiScaledWidth();
+                    int keySize = 20;
+                    int gap = 2;
+                    int blockW = keySize * 3 + gap * 2;
+                    int startX = screenW - blockW - 8;
+                    int startY = 8;
+
+                    // W
+                    drawKeyBox(graphics, mc, startX + keySize + gap, startY, keySize, keySize, "W", mc.options.keyUp.isDown());
+                    // A S D
+                    int row2Y = startY + keySize + gap;
+                    drawKeyBox(graphics, mc, startX, row2Y, keySize, keySize, "A", mc.options.keyLeft.isDown());
+                    drawKeyBox(graphics, mc, startX + keySize + gap, row2Y, keySize, keySize, "S", mc.options.keyDown.isDown());
+                    drawKeyBox(graphics, mc, startX + (keySize + gap) * 2, row2Y, keySize, keySize, "D", mc.options.keyRight.isDown());
+
+                    // LMB / RMB
+                    int row3Y = row2Y + keySize + gap;
+                    int mouseW = (blockW - gap) / 2;
+                    drawKeyBox(graphics, mc, startX, row3Y, mouseW, 16, "LMB", mc.options.keyAttack.isDown());
+                    drawKeyBox(graphics, mc, startX + mouseW + gap, row3Y, blockW - mouseW - gap, 16, "RMB", mc.options.keyUse.isDown());
+
+                    // SPACE
+                    int row4Y = row3Y + 16 + gap;
+                    drawKeyBox(graphics, mc, startX, row4Y, blockW, 14, "───", mc.options.keyJump.isDown());
+                }
+
+                // 5. ХП цели под прицелом
                 if (ClientConfig.showTargetHp && mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target) {
                     String hpText = String.format("§c❤ §f%.1f / %.1f", target.getHealth(), target.getMaxHealth());
                     int x = mc.getWindow().getGuiScaledWidth() / 2;
