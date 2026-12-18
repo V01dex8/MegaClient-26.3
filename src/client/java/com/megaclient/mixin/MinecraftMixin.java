@@ -26,6 +26,7 @@ public class MinecraftMixin {
     @Unique private Vec3 lastTrailPos = null;
     @Unique private boolean settingsApplied = false;
     @Unique private boolean appliedNightVision = false;
+    @Unique private boolean wasSwinging = false;
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void onClientTick(CallbackInfo ci) {
@@ -71,7 +72,8 @@ public class MinecraftMixin {
         }
 
         // 2. Искры при ударе по сущности
-        if (ClientConfig.hitParticles && this.player.swingTime == 1 && mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target) {
+        boolean swingingNow = this.player.getAttackAnim(1.0f) > 0.0f;
+        if (ClientConfig.hitParticles && swingingNow && !this.wasSwinging && mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity target) {
             DustParticleOptions sparkDust = new DustParticleOptions(hex, 1.7f);
             double tx = target.getX();
             double ty = target.getY() + target.getBbHeight() * 0.55;
@@ -83,6 +85,7 @@ public class MinecraftMixin {
                 this.level.addParticle(sparkDust, tx, ty, tz, vx, vy, vz);
             }
         }
+        this.wasSwinging = swingingNow;
 
         // 3. Трейл за игроком
         if (!ClientConfig.enableTrail) {
