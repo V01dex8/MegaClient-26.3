@@ -9,32 +9,42 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.EntityHitResult;
 
 public class MegaClientMod implements ClientModInitializer {
-    private static String getDirectionName(float yaw) {
+    private static String getDirectionLetter(float yaw) {
         float rot = Mth.wrapDegrees(yaw);
-        if (rot >= -45 && rot < 45) return "Юг (+Z)";
-        if (rot >= 45 && rot < 135) return "Запад (-X)";
-        if (rot >= -135 && rot < -45) return "Восток (+X)";
-        return "Север (-Z)";
+        if (rot >= -45 && rot < 45) return "S";
+        if (rot >= 45 && rot < 135) return "W";
+        if (rot >= -135 && rot < -45) return "E";
+        return "N";
     }
 
-    private static String getOresForHeight(int y, String dim) {
+    private static ItemStack[] getOreIconsForHeight(int y, String dim) {
         if (dim.contains("the_end")) {
-            return "§7В Энде руды не спавнятся";
+            return new ItemStack[0];
         }
         if (dim.contains("the_nether")) {
-            if (y >= 8 && y <= 22) return "§5Древние обломки (пик Y=15)§7, §6Золото§7, §fКварц";
-            return "§fНезер-кварц§7, §6Незер-золото";
+            if (y >= 8 && y <= 22) {
+                return new ItemStack[]{new ItemStack(Items.ANCIENT_DEBRIS), new ItemStack(Items.GOLD_NUGGET), new ItemStack(Items.QUARTZ)};
+            }
+            return new ItemStack[]{new ItemStack(Items.QUARTZ), new ItemStack(Items.GOLD_NUGGET)};
         }
-        // Обычный мир (Overworld)
-        if (y <= -54) return "§bАлмазы (пик Y=-59)§7, §cРедстоун";
-        if (y <= -16) return "§bАлмазы§7, §cРедстоун§7, §6Золото§7, §9Лазурит";
-        if (y <= 16)  return "§fЖелезо (пик Y=16)§7, §9Лазурит (пик Y=-1)§7, §6Золото";
-        if (y <= 48)  return "§6Медь (пик Y=48)§7, §fЖелезо§7, §8Уголь";
-        if (y <= 96)  return "§8Уголь (пик Y=96)§7, §fЖелезо§7, §aИзумруды (горы)";
-        return "§8Уголь§7, §fЖелезо (горы Y=232)§7, §aИзумруды (горы)";
+        // Overworld
+        if (y <= -54) {
+            return new ItemStack[]{new ItemStack(Items.DIAMOND), new ItemStack(Items.REDSTONE)};
+        }
+        if (y <= -16) {
+            return new ItemStack[]{new ItemStack(Items.DIAMOND), new ItemStack(Items.REDSTONE), new ItemStack(Items.GOLD_INGOT), new ItemStack(Items.LAPIS_LAZULI)};
+        }
+        if (y <= 16) {
+            return new ItemStack[]{new ItemStack(Items.IRON_INGOT), new ItemStack(Items.LAPIS_LAZULI), new ItemStack(Items.GOLD_INGOT)};
+        }
+        if (y <= 48) {
+            return new ItemStack[]{new ItemStack(Items.COPPER_INGOT), new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COAL)};
+        }
+        return new ItemStack[]{new ItemStack(Items.COAL), new ItemStack(Items.IRON_INGOT), new ItemStack(Items.EMERALD)};
     }
 
     @Override
@@ -56,52 +66,46 @@ public class MegaClientMod implements ClientModInitializer {
                     graphics.fill(8, currentY, 8 + boxW, currentY + 16, 0x900E0B1A);
                     graphics.fill(8, currentY, 10, currentY + 16, 0xFF00E5FF);
                     graphics.text(mc.font, fpsText, 14, currentY + 4, 0xFFFFFFFF);
-                    currentY += 20;
+                    currentY += 19;
                 }
 
-                // 2. Координаты, компас и ore_cords
-                if (mc.player != null && mc.level != null) {
+                // 2. Компактная строка: координаты - N - [картинки руд]
+                if (mc.player != null && mc.level != null && (ClientConfig.coordsHud || ClientConfig.oreCords)) {
                     int px = (int) Math.floor(mc.player.getX());
                     int py = (int) Math.floor(mc.player.getY());
                     int pz = (int) Math.floor(mc.player.getZ());
                     String dim = mc.level.dimension().toString();
+                    String dir = getDirectionLetter(mc.player.getYRot());
 
+                    ItemStack[] ores = ClientConfig.oreCords ? getOreIconsForHeight(py, dim) : new ItemStack[0];
+
+                    StringBuilder sb = new StringBuilder();
                     if (ClientConfig.coordsHud) {
-                        String dir = getDirectionName(mc.player.getYRot());
-                        String coordLine = String.format("§dXYZ: §f%d §7/ §b%d §7/ §f%d §8| §e%s", px, py, pz, dir);
-                        int cw = mc.font.width(coordLine) + 14;
-
-                        graphics.fill(8, currentY, 8 + cw, currentY + 16, 0x900E0B1A);
-                        graphics.fill(8, currentY, 10, currentY + 16, 0xFF00E5FF);
-                        graphics.text(mc.font, coordLine, 14, currentY + 4, 0xFFFFFFFF);
-                        currentY += 18;
-
-                        // Пересчёт координат для портала (Ад <-> Обычный мир)
-                        if (dim.contains("overworld")) {
-                            String netherLine = String.format("§cАд (портал): §f%d §7/ §f%d", px / 8, pz / 8);
-                            int nw = mc.font.width(netherLine) + 14;
-                            graphics.fill(8, currentY, 8 + nw, currentY + 15, 0x900E0B1A);
-                            graphics.fill(8, currentY, 10, currentY + 15, 0xFFFF1744);
-                            graphics.text(mc.font, netherLine, 14, currentY + 3, 0xFFFFFFFF);
-                            currentY += 17;
-                        } else if (dim.contains("the_nether")) {
-                            String owLine = String.format("§aОбычный мир: §f%d §7/ §f%d", px * 8, pz * 8);
-                            int ow = mc.font.width(owLine) + 14;
-                            graphics.fill(8, currentY, 8 + ow, currentY + 15, 0x900E0B1A);
-                            graphics.fill(8, currentY, 10, currentY + 15, 0xFF00E676);
-                            graphics.text(mc.font, owLine, 14, currentY + 3, 0xFFFFFFFF);
-                            currentY += 17;
+                        sb.append("§f").append(px).append(" ").append(py).append(" ").append(pz)
+                          .append(" §7- §b").append(dir);
+                        if (ores.length > 0) {
+                            sb.append(" §7- ");
                         }
+                    } else if (ores.length > 0) {
+                        sb.append("§7Y=").append(py).append(" §7- ");
                     }
 
-                    if (ClientConfig.oreCords) {
-                        String oreText = "§6⛏ Руды (Y=" + py + "): " + getOresForHeight(py, dim);
-                        int ow = mc.font.width(oreText) + 14;
-                        graphics.fill(8, currentY, 8 + ow, currentY + 16, 0x900E0B1A);
-                        graphics.fill(8, currentY, 10, currentY + 16, 0xFFFFD600);
-                        graphics.text(mc.font, oreText, 14, currentY + 4, 0xFFFFFFFF);
-                        currentY += 20;
+                    String textPart = sb.toString();
+                    int textW = mc.font.width(textPart);
+                    int iconsW = ores.length * 17;
+                    int totalW = textW + iconsW + 12;
+                    int boxH = ores.length > 0 ? 20 : 16;
+
+                    graphics.fill(8, currentY, 8 + totalW, currentY + boxH, 0x900E0B1A);
+                    graphics.fill(8, currentY, 10, currentY + boxH, 0xFF00E5FF);
+                    graphics.text(mc.font, textPart, 14, currentY + (boxH - 8) / 2, 0xFFFFFFFF);
+
+                    int iconX = 14 + textW;
+                    for (ItemStack ore : ores) {
+                        graphics.item(ore, iconX, currentY + 2);
+                        iconX += 17;
                     }
+                    currentY += boxH + 3;
                 }
 
                 // 3. Прочность брони и предметов в руках

@@ -60,6 +60,15 @@ public class ModSettingsScreen extends Screen {
 
         // Правая колонка
         this.addRenderableWidget(new NeonButton(rightX, startY, colW, 22,
+            Component.literal("☀ Fullbright: " + (ClientConfig.fullbright ? "§aВКЛ" : "§cВЫКЛ")),
+            btn -> {
+                ClientConfig.fullbright = !ClientConfig.fullbright;
+                ClientConfig.save();
+                btn.setMessage(Component.literal("☀ Fullbright: " + (ClientConfig.fullbright ? "§aВКЛ" : "§cВЫКЛ")));
+            }
+        ));
+
+        this.addRenderableWidget(new NeonButton(rightX, startY + 28, colW, 22,
             Component.literal("❤ ХП цели: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.showTargetHp = !ClientConfig.showTargetHp;
@@ -68,7 +77,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(rightX, startY + 28, colW, 22,
+        this.addRenderableWidget(new NeonButton(rightX, startY + 56, colW, 22,
             Component.literal("✦ Трейл: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.enableTrail = !ClientConfig.enableTrail;
@@ -77,20 +86,11 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(rightX, startY + 56, colW, 22,
+        this.addRenderableWidget(new NeonButton(rightX, startY + 84, colW, 22,
             Component.literal("🎨 Цвет: §d" + ClientConfig.getColorName()),
             btn -> {
                 ClientConfig.nextColor();
                 btn.setMessage(Component.literal("🎨 Цвет: §d" + ClientConfig.getColorName()));
-            }
-        ));
-
-        this.addRenderableWidget(new NeonButton(rightX, startY + 84, colW, 22,
-            Component.literal("☀ Fullbright: " + (ClientConfig.fullbright ? "§aВКЛ" : "§cВЫКЛ")),
-            btn -> {
-                ClientConfig.fullbright = !ClientConfig.fullbright;
-                ClientConfig.save();
-                btn.setMessage(Component.literal("☀ Fullbright: " + (ClientConfig.fullbright ? "§aВКЛ" : "§cВЫКЛ")));
             }
         ));
 
