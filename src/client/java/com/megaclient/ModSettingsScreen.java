@@ -14,56 +14,79 @@ public class ModSettingsScreen extends Screen {
 
     @Override
     protected void init() {
-        int centerX = this.width / 2 - 105;
-        int startY = this.height / 4 - 5;
+        int colW = 165;
+        int gap = 10;
+        int leftX = this.width / 2 - colW - gap / 2;
+        int rightX = this.width / 2 + gap / 2;
+        int startY = this.height / 4 + 5;
 
-        this.addRenderableWidget(new NeonButton(centerX, startY, 210, 20,
-            Component.literal("⚡ FPS Boost + Счётчик: " + (ClientConfig.fpsBoost ? "§aВКЛ" : "§cВЫКЛ")),
+        // Левая колонка
+        this.addRenderableWidget(new NeonButton(leftX, startY, colW, 22,
+            Component.literal("⚡ FPS Boost: " + (ClientConfig.fpsBoost ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.fpsBoost = !ClientConfig.fpsBoost;
                 ClientConfig.applyFpsSettings();
                 ClientConfig.save();
-                btn.setMessage(Component.literal("⚡ FPS Boost + Счётчик: " + (ClientConfig.fpsBoost ? "§aВКЛ" : "§cВЫКЛ")));
+                btn.setMessage(Component.literal("⚡ FPS Boost: " + (ClientConfig.fpsBoost ? "§aВКЛ" : "§cВЫКЛ")));
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 25, 210, 20,
-            Component.literal("🛡 Прочность брони и рук: " + (ClientConfig.armorHud ? "§aВКЛ" : "§cВЫКЛ")),
+        this.addRenderableWidget(new NeonButton(leftX, startY + 28, colW, 22,
+            Component.literal("🛡 Броня и руки: " + (ClientConfig.armorHud ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.armorHud = !ClientConfig.armorHud;
                 ClientConfig.save();
-                btn.setMessage(Component.literal("🛡 Прочность брони и рук: " + (ClientConfig.armorHud ? "§aВКЛ" : "§cВЫКЛ")));
+                btn.setMessage(Component.literal("🛡 Броня и руки: " + (ClientConfig.armorHud ? "§aВКЛ" : "§cВЫКЛ")));
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 50, 210, 20,
-            Component.literal("❤ ХП при наведении: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")),
+        this.addRenderableWidget(new NeonButton(leftX, startY + 56, colW, 22,
+            Component.literal("🧭 Координаты: " + (ClientConfig.coordsHud ? "§aВКЛ" : "§cВЫКЛ")),
+            btn -> {
+                ClientConfig.coordsHud = !ClientConfig.coordsHud;
+                ClientConfig.save();
+                btn.setMessage(Component.literal("🧭 Координаты: " + (ClientConfig.coordsHud ? "§aВКЛ" : "§cВЫКЛ")));
+            }
+        ));
+
+        this.addRenderableWidget(new NeonButton(leftX, startY + 84, colW, 22,
+            Component.literal("⛏ ore_cords: " + (ClientConfig.oreCords ? "§aВКЛ" : "§cВЫКЛ")),
+            btn -> {
+                ClientConfig.oreCords = !ClientConfig.oreCords;
+                ClientConfig.save();
+                btn.setMessage(Component.literal("⛏ ore_cords: " + (ClientConfig.oreCords ? "§aВКЛ" : "§cВЫКЛ")));
+            }
+        ));
+
+        // Правая колонка
+        this.addRenderableWidget(new NeonButton(rightX, startY, colW, 22,
+            Component.literal("❤ ХП цели: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.showTargetHp = !ClientConfig.showTargetHp;
                 ClientConfig.save();
-                btn.setMessage(Component.literal("❤ ХП при наведении: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")));
+                btn.setMessage(Component.literal("❤ ХП цели: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")));
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 75, 210, 20,
-            Component.literal("✦ Трейл за игроком: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")),
+        this.addRenderableWidget(new NeonButton(rightX, startY + 28, colW, 22,
+            Component.literal("✦ Трейл: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.enableTrail = !ClientConfig.enableTrail;
                 ClientConfig.save();
-                btn.setMessage(Component.literal("✦ Трейл за игроком: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")));
+                btn.setMessage(Component.literal("✦ Трейл: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")));
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 100, 210, 20,
-            Component.literal("🎨 Цвет трейла: §d" + ClientConfig.getColorName()),
+        this.addRenderableWidget(new NeonButton(rightX, startY + 56, colW, 22,
+            Component.literal("🎨 Цвет: §d" + ClientConfig.getColorName()),
             btn -> {
                 ClientConfig.nextColor();
-                btn.setMessage(Component.literal("🎨 Цвет трейла: §d" + ClientConfig.getColorName()));
+                btn.setMessage(Component.literal("🎨 Цвет: §d" + ClientConfig.getColorName()));
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(centerX, startY + 132, 210, 22,
-            Component.literal("✔ Готово"),
+        this.addRenderableWidget(new NeonButton(this.width / 2 - 100, startY + 122, 200, 24,
+            Component.literal("✔ Сохранить и выйти"),
             btn -> ScreenHelper.open(this.minecraft, this.parent)
         ));
     }
@@ -76,6 +99,6 @@ public class ModSettingsScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        graphics.centeredText(this.font, "§l§dНАСТРОЙКИ §bMEGACLIENT", this.width / 2, 24, 0xFFFFFFFF);
+        graphics.centeredText(this.font, "§l§dНАСТРОЙКИ §bMEGACLIENT", this.width / 2, 26, 0xFFFFFFFF);
     }
 }
