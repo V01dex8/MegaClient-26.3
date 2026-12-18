@@ -24,6 +24,7 @@ public class ClientConfig {
     public static boolean enableHalo = true;
     public static boolean hitParticles = true;
     public static boolean keystrokes = true;
+    public static boolean saturationHud = true;
     public static int colorIndex = 0;
 
     public static final int[] COLORS = {0x9D00FF, 0x00E5FF, 0xFF1744, 0x00E676, 0xFFD600, 0xFFFFFF, -1};
@@ -74,6 +75,7 @@ public class ClientConfig {
             data.enableHalo = enableHalo;
             data.hitParticles = hitParticles;
             data.keystrokes = keystrokes;
+            data.saturationHud = saturationHud;
             data.colorIndex = colorIndex;
             GSON.toJson(data, writer);
         } catch (Exception ignored) {}
@@ -94,6 +96,7 @@ public class ClientConfig {
                 enableHalo = data.enableHalo;
                 hitParticles = data.hitParticles;
                 keystrokes = data.keystrokes;
+                saturationHud = data.saturationHud;
                 colorIndex = data.colorIndex;
             }
         } catch (Exception ignored) {}
@@ -110,6 +113,7 @@ public class ClientConfig {
         boolean enableHalo = true;
         boolean hitParticles = true;
         boolean keystrokes = true;
+        boolean saturationHud = true;
         int colorIndex = 0;
     }
 }

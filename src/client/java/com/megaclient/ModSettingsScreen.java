@@ -18,7 +18,7 @@ public class ModSettingsScreen extends Screen {
         int gap = 10;
         int leftX = this.width / 2 - colW - gap / 2;
         int rightX = this.width / 2 + gap / 2;
-        int startY = this.height / 4 - 12;
+        int startY = this.height / 4 - 20;
 
         // Левая колонка
         this.addRenderableWidget(new NeonButton(leftX, startY, colW, 20,
@@ -31,7 +31,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(leftX, startY + 24, colW, 20,
+        this.addRenderableWidget(new NeonButton(leftX, startY + 23, colW, 20,
             Component.literal("🛡 Броня и руки: " + (ClientConfig.armorHud ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.armorHud = !ClientConfig.armorHud;
@@ -40,7 +40,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(leftX, startY + 48, colW, 20,
+        this.addRenderableWidget(new NeonButton(leftX, startY + 46, colW, 20,
             Component.literal("🧭 Координаты: " + (ClientConfig.coordsHud ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.coordsHud = !ClientConfig.coordsHud;
@@ -49,7 +49,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(leftX, startY + 72, colW, 20,
+        this.addRenderableWidget(new NeonButton(leftX, startY + 69, colW, 20,
             Component.literal("⛏ ore_cords: " + (ClientConfig.oreCords ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.oreCords = !ClientConfig.oreCords;
@@ -58,12 +58,21 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(leftX, startY + 96, colW, 20,
+        this.addRenderableWidget(new NeonButton(leftX, startY + 92, colW, 20,
             Component.literal("⌨ Keystrokes: " + (ClientConfig.keystrokes ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.keystrokes = !ClientConfig.keystrokes;
                 ClientConfig.save();
                 btn.setMessage(Component.literal("⌨ Keystrokes: " + (ClientConfig.keystrokes ? "§aВКЛ" : "§cВЫКЛ")));
+            }
+        ));
+
+        this.addRenderableWidget(new NeonButton(leftX, startY + 115, colW, 20,
+            Component.literal("🍗 Насыщение: " + (ClientConfig.saturationHud ? "§aВКЛ" : "§cВЫКЛ")),
+            btn -> {
+                ClientConfig.saturationHud = !ClientConfig.saturationHud;
+                ClientConfig.save();
+                btn.setMessage(Component.literal("🍗 Насыщение: " + (ClientConfig.saturationHud ? "§aВКЛ" : "§cВЫКЛ")));
             }
         ));
 
@@ -77,7 +86,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(rightX, startY + 24, colW, 20,
+        this.addRenderableWidget(new NeonButton(rightX, startY + 23, colW, 20,
             Component.literal("❤ ХП цели: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.showTargetHp = !ClientConfig.showTargetHp;
@@ -86,7 +95,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(rightX, startY + 48, colW, 20,
+        this.addRenderableWidget(new NeonButton(rightX, startY + 46, colW, 20,
             Component.literal("✦ Трейл: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.enableTrail = !ClientConfig.enableTrail;
@@ -95,7 +104,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(rightX, startY + 72, colW, 20,
+        this.addRenderableWidget(new NeonButton(rightX, startY + 69, colW, 20,
             Component.literal("😇 Нимб: " + (ClientConfig.enableHalo ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.enableHalo = !ClientConfig.enableHalo;
@@ -104,7 +113,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(rightX, startY + 96, colW, 20,
+        this.addRenderableWidget(new NeonButton(rightX, startY + 92, colW, 20,
             Component.literal("💥 Искры удара: " + (ClientConfig.hitParticles ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.hitParticles = !ClientConfig.hitParticles;
@@ -113,8 +122,7 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        // Кнопка смены цвета и кнопка выхода снизу
-        this.addRenderableWidget(new NeonButton(leftX, startY + 124, colW, 22,
+        this.addRenderableWidget(new NeonButton(rightX, startY + 115, colW, 20,
             Component.literal("🎨 Цвет: §d" + ClientConfig.getColorName()),
             btn -> {
                 ClientConfig.nextColor();
@@ -122,7 +130,8 @@ public class ModSettingsScreen extends Screen {
             }
         ));
 
-        this.addRenderableWidget(new NeonButton(rightX, startY + 124, colW, 22,
+        // Кнопка сохранения снизу по центру
+        this.addRenderableWidget(new NeonButton(this.width / 2 - 105, startY + 142, 210, 22,
             Component.literal("✔ Сохранить и выйти"),
             btn -> ScreenHelper.open(this.minecraft, this.parent)
         ));
@@ -136,6 +145,6 @@ public class ModSettingsScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        graphics.centeredText(this.font, "§l§dНАСТРОЙКИ §bMEGACLIENT", this.width / 2, 22, 0xFFFFFFFF);
+        graphics.centeredText(this.font, "§l§dНАСТРОЙКИ §bMEGACLIENT", this.width / 2, 20, 0xFFFFFFFF);
     }
 }
