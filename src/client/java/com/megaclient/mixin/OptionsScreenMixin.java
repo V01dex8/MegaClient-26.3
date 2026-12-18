@@ -1,9 +1,8 @@
 package com.megaclient.mixin;
 
-import com.megaclient.ScreenHelper;
-
 import com.megaclient.ModSettingsScreen;
-import net.minecraft.client.gui.components.Button;
+import com.megaclient.NeonButton;
+import com.megaclient.ScreenHelper;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.network.chat.Component;
@@ -20,9 +19,10 @@ public abstract class OptionsScreenMixin extends Screen {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void addMegaClientButton(CallbackInfo ci) {
-        this.addRenderableWidget(Button.builder(
-            Component.literal("§dMegaClient..."),
+        this.addRenderableWidget(new NeonButton(
+            this.width / 2 - 75, 8, 150, 20,
+            Component.literal("✦ MegaClient..."),
             btn -> ScreenHelper.open(this.minecraft, new ModSettingsScreen(this))
-        ).bounds(this.width / 2 - 75, 10, 150, 20).build());
+        ));
     }
 }
