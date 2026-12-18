@@ -20,10 +20,17 @@ public class MinecraftMixin {
     @Shadow @Nullable public ClientLevel level;
 
     @Unique private Vec3 lastTrailPos = null;
+    @Unique private boolean settingsApplied = false;
 
     @Inject(method = "tick", at = @At("TAIL"))
-    private void spawnRibbonTrail(CallbackInfo ci) {
+    private void onClientTick(CallbackInfo ci) {
         Minecraft mc = (Minecraft) (Object) this;
+
+        if (!this.settingsApplied && mc.options != null) {
+            ClientConfig.applyFpsSettings();
+            this.settingsApplied = true;
+        }
+
         if (!ClientConfig.enableTrail || this.player == null || this.level == null) {
             this.lastTrailPos = null;
             return;
@@ -37,7 +44,7 @@ public class MinecraftMixin {
             int hex = ClientConfig.getTrailColor();
             DustParticleOptions coreDust = new DustParticleOptions(hex, 1.5f);
 
-            int steps = 8;
+            int steps = ClientConfig.fpsBoost ? 5 : 8;
             for (int s = 0; s <= steps; s++) {
                 double t = (double) s / steps;
                 double x = this.lastTrailPos.x + (currentPos.x - this.lastTrailPos.x) * t;

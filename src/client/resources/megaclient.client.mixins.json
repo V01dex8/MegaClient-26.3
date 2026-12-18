@@ -6,7 +6,8 @@
     "ScreenMixin",
     "TitleScreenMixin",
     "OptionsScreenMixin",
-    "MinecraftMixin"
+    "MinecraftMixin",
+    "EntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -3,6 +3,7 @@ package com.megaclient;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
 
 import java.awt.Color;
 import java.io.File;
@@ -15,6 +16,7 @@ public class ClientConfig {
 
     public static boolean showTargetHp = true;
     public static boolean enableTrail = true;
+    public static boolean fpsBoost = true;
     public static int colorIndex = 0;
 
     public static final int[] COLORS = {0x9D00FF, 0x00E5FF, 0xFF1744, 0x00E676, 0xFFD600, 0xFFFFFF, -1};
@@ -38,11 +40,26 @@ public class ClientConfig {
         save();
     }
 
+    public static void applyFpsSettings() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc == null || mc.options == null) return;
+        if (fpsBoost) {
+            mc.options.entityShadows().set(false);
+            mc.options.biomeBlendRadius().set(0);
+            mc.options.entityDistanceScaling().set(0.5);
+        } else {
+            mc.options.entityShadows().set(true);
+            mc.options.biomeBlendRadius().set(2);
+            mc.options.entityDistanceScaling().set(1.0);
+        }
+    }
+
     public static void save() {
         try (FileWriter writer = new FileWriter(FILE)) {
             Data data = new Data();
             data.showTargetHp = showTargetHp;
             data.enableTrail = enableTrail;
+            data.fpsBoost = fpsBoost;
             data.colorIndex = colorIndex;
             GSON.toJson(data, writer);
         } catch (Exception ignored) {}
@@ -55,6 +72,7 @@ public class ClientConfig {
             if (data != null) {
                 showTargetHp = data.showTargetHp;
                 enableTrail = data.enableTrail;
+                fpsBoost = data.fpsBoost;
                 colorIndex = data.colorIndex;
             }
         } catch (Exception ignored) {}
@@ -63,6 +81,7 @@ public class ClientConfig {
     private static class Data {
         boolean showTargetHp = true;
         boolean enableTrail = true;
+        boolean fpsBoost = true;
         int colorIndex = 0;
     }
 }

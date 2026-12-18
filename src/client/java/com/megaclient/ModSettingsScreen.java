@@ -1,7 +1,6 @@
 package com.megaclient;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -15,49 +14,59 @@ public class ModSettingsScreen extends Screen {
 
     @Override
     protected void init() {
-        int centerX = this.width / 2 - 100;
-        int startY = this.height / 4 + 20;
+        int centerX = this.width / 2 - 105;
+        int startY = this.height / 4 + 10;
 
-        this.addRenderableWidget(Button.builder(
-            Component.literal("ХП при наведении: " + (ClientConfig.showTargetHp ? "ВКЛ" : "ВЫКЛ")),
+        this.addRenderableWidget(new NeonButton(centerX, startY, 210, 22,
+            Component.literal("⚡ FPS Boost + Счётчик: " + (ClientConfig.fpsBoost ? "§aВКЛ" : "§cВЫКЛ")),
+            btn -> {
+                ClientConfig.fpsBoost = !ClientConfig.fpsBoost;
+                ClientConfig.applyFpsSettings();
+                ClientConfig.save();
+                btn.setMessage(Component.literal("⚡ FPS Boost + Счётчик: " + (ClientConfig.fpsBoost ? "§aВКЛ" : "§cВЫКЛ")));
+            }
+        ));
+
+        this.addRenderableWidget(new NeonButton(centerX, startY + 28, 210, 22,
+            Component.literal("❤ ХП при наведении: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.showTargetHp = !ClientConfig.showTargetHp;
                 ClientConfig.save();
-                btn.setMessage(Component.literal("ХП при наведении: " + (ClientConfig.showTargetHp ? "ВКЛ" : "ВЫКЛ")));
+                btn.setMessage(Component.literal("❤ ХП при наведении: " + (ClientConfig.showTargetHp ? "§aВКЛ" : "§cВЫКЛ")));
             }
-        ).bounds(centerX, startY, 200, 20).build());
+        ));
 
-        this.addRenderableWidget(Button.builder(
-            Component.literal("Трейл за игроком: " + (ClientConfig.enableTrail ? "ВКЛ" : "ВЫКЛ")),
+        this.addRenderableWidget(new NeonButton(centerX, startY + 56, 210, 22,
+            Component.literal("✦ Трейл за игроком: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")),
             btn -> {
                 ClientConfig.enableTrail = !ClientConfig.enableTrail;
                 ClientConfig.save();
-                btn.setMessage(Component.literal("Трейл за игроком: " + (ClientConfig.enableTrail ? "ВКЛ" : "ВЫКЛ")));
+                btn.setMessage(Component.literal("✦ Трейл за игроком: " + (ClientConfig.enableTrail ? "§aВКЛ" : "§cВЫКЛ")));
             }
-        ).bounds(centerX, startY + 28, 200, 20).build());
+        ));
 
-        this.addRenderableWidget(Button.builder(
-            Component.literal("Цвет трейла: " + ClientConfig.getColorName()),
+        this.addRenderableWidget(new NeonButton(centerX, startY + 84, 210, 22,
+            Component.literal("🎨 Цвет трейла: §d" + ClientConfig.getColorName()),
             btn -> {
                 ClientConfig.nextColor();
-                btn.setMessage(Component.literal("Цвет трейла: " + ClientConfig.getColorName()));
+                btn.setMessage(Component.literal("🎨 Цвет трейла: §d" + ClientConfig.getColorName()));
             }
-        ).bounds(centerX, startY + 56, 200, 20).build());
+        ));
 
-        this.addRenderableWidget(Button.builder(
-            Component.literal("Готово"),
+        this.addRenderableWidget(new NeonButton(centerX, startY + 120, 210, 22,
+            Component.literal("✔ Готово"),
             btn -> ScreenHelper.open(this.minecraft, this.parent)
-        ).bounds(centerX, startY + 95, 200, 20).build());
+        ));
     }
 
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fillGradient(0, 0, this.width, this.height, 0xD0141124, 0xE0090710);
+        BackgroundRenderer.render(graphics, this.width, this.height);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        graphics.centeredText(this.font, this.title, this.width / 2, 30, 0xFFFFFFFF);
+        graphics.centeredText(this.font, "§l§dНАСТРОЙКИ §bMEGACLIENT", this.width / 2, 28, 0xFFFFFFFF);
     }
 }
