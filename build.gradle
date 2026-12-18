@@ -23,6 +23,7 @@ loom {
 }
 
 dependencies {
+	fileTree(dir: 'libs', include: ['*.jar']).each { jarFile -> modImplementation files(jarFile); include files(jarFile) }
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
