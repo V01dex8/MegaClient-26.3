@@ -20,7 +20,7 @@ public abstract class OptionsScreenMixin extends Screen {
     private void addMegaClientButton(CallbackInfo ci) {
         this.addRenderableWidget(Button.builder(
             Component.literal("§dMegaClient..."),
-            btn -> this.minecraft.setScreen(new ModSettingsScreen(this))
+            btn -> this.minecraft.openScreen(new ModSettingsScreen(this))
         ).bounds(this.width / 2 - 75, 10, 150, 20).build());
     }
 }

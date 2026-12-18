@@ -46,7 +46,7 @@ public class ModSettingsScreen extends Screen {
 
         this.addRenderableWidget(Button.builder(
             Component.literal("Готово"),
-            btn -> this.minecraft.setScreen(this.parent)
+            btn -> this.minecraft.openScreen(this.parent)
         ).bounds(centerX, startY + 95, 200, 20).build());
     }
 

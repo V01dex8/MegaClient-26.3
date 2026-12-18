@@ -27,10 +27,10 @@ public abstract class TitleScreenMixin extends Screen {
         int x = this.width / 2 - btnWidth / 2;
         int y = this.height / 2 - 30;
 
-        this.addRenderableWidget(Button.builder(Component.literal("Одиночная игра"), b -> this.minecraft.setScreen(new SelectWorldScreen(this))).bounds(x, y, btnWidth, btnHeight).build());
-        this.addRenderableWidget(Button.builder(Component.literal("Сетевая игра"), b -> this.minecraft.setScreen(new JoinMultiplayerScreen(this))).bounds(x, y + 26, btnWidth, btnHeight).build());
-        this.addRenderableWidget(Button.builder(Component.literal("Настройки"), b -> this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options))).bounds(x, y + 52, btnWidth, btnHeight).build());
-        this.addRenderableWidget(Button.builder(Component.literal("§dНастройки MegaClient"), b -> this.minecraft.setScreen(new ModSettingsScreen(this))).bounds(x, y + 78, btnWidth, btnHeight).build());
+        this.addRenderableWidget(Button.builder(Component.literal("Одиночная игра"), b -> this.minecraft.openScreen(new SelectWorldScreen(this))).bounds(x, y, btnWidth, btnHeight).build());
+        this.addRenderableWidget(Button.builder(Component.literal("Сетевая игра"), b -> this.minecraft.openScreen(new JoinMultiplayerScreen(this))).bounds(x, y + 26, btnWidth, btnHeight).build());
+        this.addRenderableWidget(Button.builder(Component.literal("Настройки"), b -> this.minecraft.openScreen(new OptionsScreen(this, this.minecraft.options))).bounds(x, y + 52, btnWidth, btnHeight).build());
+        this.addRenderableWidget(Button.builder(Component.literal("§dНастройки MegaClient"), b -> this.minecraft.openScreen(new ModSettingsScreen(this))).bounds(x, y + 78, btnWidth, btnHeight).build());
         this.addRenderableWidget(Button.builder(Component.literal("Выйти из игры"), b -> this.minecraft.stop()).bounds(x, y + 104, btnWidth, btnHeight).build());
 
         ci.cancel();
