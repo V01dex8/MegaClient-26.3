@@ -23,25 +23,29 @@ public class MinecraftMixin {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void spawnRibbonTrail(CallbackInfo ci) {
+        Minecraft mc = (Minecraft) (Object) this;
         if (!ClientConfig.enableTrail || this.player == null || this.level == null) {
             this.lastTrailPos = null;
             return;
         }
 
-        Vec3 currentPos = this.player.position();
-        if (this.lastTrailPos != null && this.lastTrailPos.distanceToSqr(currentPos) > 0.0005 && this.lastTrailPos.distanceToSqr(currentPos) < 25.0) {
-            int hex = ClientConfig.getTrailColor();
-            DustParticleOptions coreDust = new DustParticleOptions(hex, 3.8f);
+        Vec3 look = this.player.getLookAngle();
+        Vec3 backOffset = new Vec3(-look.x, 0, -look.z).normalize().scale(mc.options.getCameraType().isFirstPerson() ? 0.85 : 0.35);
+        Vec3 currentPos = this.player.position().add(backOffset);
 
-            int steps = 12;
+        if (this.lastTrailPos != null && this.lastTrailPos.distanceToSqr(currentPos) > 0.001 && this.lastTrailPos.distanceToSqr(currentPos) < 25.0) {
+            int hex = ClientConfig.getTrailColor();
+            DustParticleOptions coreDust = new DustParticleOptions(hex, 1.5f);
+
+            int steps = 8;
             for (int s = 0; s <= steps; s++) {
                 double t = (double) s / steps;
                 double x = this.lastTrailPos.x + (currentPos.x - this.lastTrailPos.x) * t;
                 double y = this.lastTrailPos.y + (currentPos.y - this.lastTrailPos.y) * t;
                 double z = this.lastTrailPos.z + (currentPos.z - this.lastTrailPos.z) * t;
 
-                for (double h = 0.15; h <= 1.35; h += 0.3) {
-                    this.level.addParticle(coreDust, x, y + h, z, 0, 0, 0);
+                for (double h = 0.15; h <= 0.75; h += 0.3) {
+                    this.level.addParticle(coreDust, x, y + h, z, 0, -0.02, 0);
                 }
             }
         }
